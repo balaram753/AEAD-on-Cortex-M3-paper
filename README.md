@@ -1,7 +1,8 @@
 # AEAD benchmark on emulated ARM Cortex-M3 (QEMU)
 
-Compares Ascon-AEAD128 (ascon-c v1.3.0, ref and armv7m), AES-128-GCM and
-ChaCha20-Poly1305 (Mbed TLS 3.6.2) as bare-metal firmware on QEMU lm3s6965evb.
+Compares Ascon-AEAD128 (ascon-c commit 446347f, reports CRYPTO_VERSION 1.3.0;
+ref and armv7m), AES-128-GCM and ChaCha20-Poly1305 (Mbed TLS 3.6.2) as
+bare-metal firmware on QEMU lm3s6965evb.
 
 ## Setup (WSL2 Ubuntu 26.04 "Resolute Raccoon")
     sudo apt-get update
@@ -53,6 +54,11 @@ ALG 1 Ascon ref, 2 Ascon armv7m, 3 AES-128-GCM, 4 ChaCha20-Poly1305.
 
 Toolchain used for the original paper results: QEMU 8.2.2, arm-none-eabi-gcc 13.2.1, newlib-nano,
 ascon-c commit 446347f21b209f3921c65ece70027c366cbe1693, Mbed TLS tag v3.6.2.
+
+`results/results.json` (the original run) was produced with exactly these pinned
+commits — ascon-c `446347f21b209f3921c65ece70027c366cbe1693` (2026-01-28) and
+Mbed TLS `107ea89` (tag `v3.6.2`) — built with GCC 13.2.1 and run under QEMU 8.2.2,
+per `git log -1` recorded in that build environment before the experiments.
 
 ## Local reproduction
 
