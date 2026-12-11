@@ -1,0 +1,10 @@
+KAT count=1 PASS
+KAT count=17 PASS
+KAT count=529 PASS
+KAT count=545 PASS
+KAT count=567 PASS
+KAT count=1025 PASS
+KAT count=1089 PASS
+KAT total=7 fail=0
+INSNS 90310
+EXIT 0

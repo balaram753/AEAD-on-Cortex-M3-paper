@@ -1,0 +1,7 @@
+TAMPER ciphertext trials=512 rejected=512 plaintext_left=0
+TAMPER tag trials=128 rejected=128 plaintext_left=128
+TAMPER ad trials=128 rejected=128 plaintext_left=0
+TAMPER nonce trials=128 rejected=128 plaintext_left=0
+TAMPER untampered_accepted=1
+INSNS 5226613
+EXIT 0

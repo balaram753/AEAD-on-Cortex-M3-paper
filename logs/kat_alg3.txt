@@ -1,0 +1,12 @@
+mbedtls self-test PASS
+KAT pt=0 ad=0 PASS
+KAT pt=0 ad=16 PASS
+KAT pt=16 ad=0 PASS
+KAT pt=16 ad=16 PASS
+KAT pt=17 ad=5 PASS
+KAT pt=31 ad=1 PASS
+KAT pt=32 ad=32 PASS
+KAT pt=114 ad=12 PASS
+KAT total=9 fail=0
+INSNS 901868
+EXIT 0
