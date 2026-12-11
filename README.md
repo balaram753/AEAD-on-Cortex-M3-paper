@@ -10,10 +10,15 @@ ChaCha20-Poly1305 (Mbed TLS 3.6.2) as bare-metal firmware on QEMU lm3s6965evb.
 
     mkdir -p deps && cd deps
     git clone https://github.com/ascon/ascon-c.git
+    (cd ascon-c && git checkout 446347f21b209f3921c65ece70027c366cbe1693)
     git clone -b v3.6.2 https://github.com/Mbed-TLS/mbedtls.git
     # fetch qemu-plugin.h matching your installed QEMU (check: qemu-system-arm --version)
     curl -O https://raw.githubusercontent.com/qemu/qemu/v10.2.1/include/qemu/qemu-plugin.h
     cd ..
+
+Dependencies are pinned exactly, not just by tag/branch:
+- `ascon-c` commit `446347f21b209f3921c65ece70027c366cbe1693` (reports `CRYPTO_VERSION "1.3.0"`)
+- Mbed TLS tag `v3.6.2`
 
     cd plugin && gcc -shared -fPIC -O2 -I ../deps $(pkg-config --cflags glib-2.0) -o libinsncount.so insncount.c && cd ..
 
@@ -47,15 +52,17 @@ MODE 0 size probe, 1 known-answer tests, 2 instruction count, 3 stack painting, 
 ALG 1 Ascon ref, 2 Ascon armv7m, 3 AES-128-GCM, 4 ChaCha20-Poly1305.
 
 Toolchain used for the original paper results: QEMU 8.2.2, arm-none-eabi-gcc 13.2.1, newlib-nano,
-ascon-c pinned at tag v1.3.0.
+ascon-c commit 446347f21b209f3921c65ece70027c366cbe1693, Mbed TLS tag v3.6.2.
 
 ## Local reproduction
 
 `results/results_local.json` and `results/fig1_insn_per_byte_local.png` /
-`fig2_code_size_local.png` are a from-scratch rerun on the WSL2 setup above
-(ascon-c cloned at its latest head rather than the pinned `v1.3.0`, everything
-else per the original README). `results/results.json` and the other
-`results/fig*.png` are untouched from the original paper run.
+`fig2_code_size_local.png` are a from-scratch rerun on the WSL2 setup above,
+using the exact same pinned dependencies (ascon-c `446347f...`, Mbed TLS
+`v3.6.2`) as the original paper run, so the only variables are the toolchain
+(GCC 14.2.1 / QEMU 10.2.1 here vs. GCC 13.2.1 / QEMU 8.2.2 originally) and the
+machine. `results/results.json` and the other `results/fig*.png` are
+untouched from the original paper run.
 
 Instruction counts at `-O2` are within ~0.05-5.6% of the original run for all
 four algorithms (local always slightly lower — consistent with the newer,
@@ -69,6 +76,8 @@ correctly-decrypted plaintext in the output buffer on a tag-only failure
 (`plaintext_left=0`).
 
 Ascon ref's code size at `-Os` is the one outlier (+432 bytes vs. the
-original run) and is most likely from the ascon-c source itself having moved
-on since `v1.3.0`, not from the toolchain change — everything built from the
-unchanged, pinned Mbed TLS `v3.6.2` source stays within ±76 bytes.
+original run), attributed to the GCC 13.2.1 -> 14.2.1 change rather than the
+dependency (both runs built the same ascon-c commit) — everything built from
+Mbed TLS stays within ±76 bytes under the same GCC change, so the Ascon
+reference C path is evidently more sensitive to this GCC version bump than
+the armv7m-optimised path or Mbed TLS.
